@@ -14,8 +14,8 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    cp -a /ctx/system_files/common/. / && \
-    cp -a /ctx/system_files/${VARIANT}/. / && \
+    cp -r --no-preserve=ownership,timestamps /ctx/system_files/common/. / && \
+    cp -r --no-preserve=ownership,timestamps /ctx/system_files/${VARIANT}/. / && \
     rm -f /.gitkeep && \
     bash /ctx/common.sh && \
     bash /ctx/${VARIANT}.sh
