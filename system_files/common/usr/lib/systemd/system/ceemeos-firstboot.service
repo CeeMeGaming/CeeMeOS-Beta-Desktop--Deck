@@ -1,0 +1,12 @@
+[Unit]
+Description=CeeMeOS first boot setup
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/ceemeos-firstboot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash -c 'flatpak install -y --noninteractive flathub org.mozilla.firefox && touch /var/lib/ceemeos-firstboot-done'
+
+[Install]
+WantedBy=multi-user.target
