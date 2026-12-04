@@ -16,5 +16,5 @@ systemctl reboot
 cosign verify --key cosign.pub ghcr.io/CeeMeGaming/ceemeos
 ## Support
 Fully supports all versions of the Steam Deck (LCD and OLED, OLED is in a very Beta state i don't own one)
-Fully supports the Intel I7-7700 release of the Dell Optiplex 5050. Every thing else is in beta or unsupported currently.   
+Fully supports the Intel Core I7-7700 7gen release of the Dell Optiplex 5050. Every thing else is in beta or unsupported currently.   
 Pls DM me on Discord to give me your feedback or specs that are working on CeeMeOS.
