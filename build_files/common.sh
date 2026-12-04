@@ -5,9 +5,9 @@ sed -i \
   -e 's/^NAME=.*/NAME="CeeMeOS"/' \
   -e 's/^PRETTY_NAME=.*/PRETTY_NAME="CeeMeOS"/' \
   -e 's/^ID=.*/ID=ceemeos/' \
-  -e 's|^HOME_URL=.*|HOME_URL="https://github.com/YOUR-USERNAME/ceemeos"|' \
+  -e 's|^HOME_URL=.*|HOME_URL="https://github.com/CeeMeGaming/ceemeos"|' \
   /usr/lib/os-release
 
-rpm-ostree install htop fastfetch
+dnf5 install -y htop fastfetch
 systemctl enable ceemeos-firstboot.service
 dconf update
