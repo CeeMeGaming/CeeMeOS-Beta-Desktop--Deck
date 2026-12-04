@@ -13,7 +13,7 @@ systemctl reboot
 (Use `ceemeos-deck` on a Steam Deck.)
 
 ## Verify signatures
-cosign verify --key cosign.pub ghcr.io/CeeMeGaming/ceemeos
+cosign verify --key cosign.pub ghcr.io/CeeMeGaming/CeeMeOS-Beta-Desktop--Deck
 ## Support
 Fully supports all versions of the Steam Deck (LCD and OLED, OLED is in a very Beta state i don't own one)
 Fully supports the Intel Core I7-7700 7th gen release of the Dell Optiplex 5050. Every thing else is in beta or unsupported currently.   
