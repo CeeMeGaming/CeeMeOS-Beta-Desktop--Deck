@@ -22,8 +22,9 @@ concurrency:
 
 jobs:
   build_push:
-    name: Build and push image
+    name: Build and push ${{ matrix.name }}
     runs-on: ubuntu-26.04
+
     strategy:
       fail-fast: false
       matrix:
@@ -34,7 +35,7 @@ jobs:
           - variant: deck
             base: ghcr.io/ublue-os/bazzite-deck-gnome:stable
             name: ceemeos-deck
-            
+
     permissions:
       contents: read
       packages: write
@@ -56,11 +57,11 @@ jobs:
         run: |
           just check
 
-            - name: Image Name
+      - name: Image Name
         id: image-name
         run: |
           echo "IMAGE_NAME=${{ matrix.name }}" >> $GITHUB_ENV
-          
+
       - name: Default Tag
         id: gen-default-tag
         run: |
@@ -73,6 +74,8 @@ jobs:
           # Lowercase the image uri https://github.com/macbre/push-to-ghcr/issues/12
           echo "IMAGE_REGISTRY=${IMAGE_REGISTRY,,}" >> ${GITHUB_ENV}
           echo "IMAGE_NAME=${IMAGE_NAME,,}" >> ${GITHUB_ENV}
+
+      # Point the Containerfile at this variant's base image
       - name: Select variant
         run: |
           sed -i \
@@ -80,7 +83,7 @@ jobs:
             -e 's|^ARG VARIANT=.*|ARG VARIANT=${{ matrix.variant }}|' \
             Containerfile
           grep -n '^ARG' Containerfile
-          
+
       # This actually builds the container image
       - name: Build Image
         id: build-image
@@ -176,4 +179,3 @@ jobs:
           # https://github.com/coreos/rpm-ostree/issues/5509
           # use old bundle format, so we can use newer cosign 3.X.X instead of 2.X.X
           cosign sign -y --new-bundle-format=false --use-signing-config=false --key env://COSIGN_PRIVATE_KEY ${IMAGE_REGISTRY}/${IMAGE_NAME}@${DIGEST}
-
